@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Checkout bug report lab · PageSnag</title>
+  <meta name="description" content="Practice reporting a real UI failure on a fictional checkout. Reproduce the bug, capture the evidence and download the Markdown ticket template.">
+  <style>
+    :root { color-scheme: light; font: 17px/1.55 system-ui, sans-serif; color: #172337; background: #f6f8fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main, header, footer { width: min(68rem, 92%); margin-inline: auto; }
+    header, footer { padding: 1.1rem 0; }
+    header { border-bottom: 1px solid #c2ced9; }
+    a { color: #174c9e; text-underline-offset: .15em; }
+    header a { font-weight: 750; text-decoration: none; color: inherit; }
+    main { padding: clamp(1.6rem, 5vw, 4rem) 0 2rem; }
+    h1, h2, h3, p { margin: 0 0 .8rem; }
+    h1 { font-size: clamp(2.15rem, 5vw, 4rem); line-height: 1.05; max-width: 16ch; letter-spacing: -.045em; }
+    h2 { font-size: 1.4rem; line-height: 1.18; }
+    h3 { font-size: 1.1rem; }
+    .intro { max-width: 58ch; margin: 1rem 0 2rem; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(1.3rem, 4vw, 3.5rem); }
+    .receipt { padding: clamp(1rem, 4vw, 2rem); border: 1px solid #afbecc; border-top: .3rem solid #165949; border-radius: .45rem; background: white; }
+    .sub { color: #48566a; }
+    .row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; font-variant-numeric: tabular-nums; }
+    fieldset { border: 0; padding: 0; margin: 1.3rem 0; }
+    legend { font-weight: 700; padding: 0; margin-bottom: .4rem; }
+    label { display: flex; align-items: center; gap: .6rem; padding: .65rem .7rem; border: 1px solid #b3bfce; border-radius: .3rem; margin-bottom: .45rem; cursor: pointer; }
+    label:has(input:checked) { background: #eaf4ef; border-color: #286b55; }
+    input { accent-color: #165949; }
+    label span:last-child { margin-left: auto; }
+    .total { font-size: 1.25rem; padding-top: .6rem; border-top: 1px solid #b3bfce; }
+    ol { padding-left: 1.4rem; }
+    li { margin: .5rem 0; }
+    .links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; }
+    .download { display: inline-block; padding: .6rem .9rem; background: #184d40; color: white; font-weight: 650; border-radius: .3rem; text-decoration: none; }
+    details { margin: 1.2rem 0; }
+    summary { cursor: pointer; font-weight: 650; }
+    details p { margin-top: .6rem; }
+    footer { border-top: 1px solid #c2ced9; padding-bottom: 2rem; }
+    :focus-visible { outline: 3px solid #1c6cd1; outline-offset: 3px; }
+    @media (max-width: 44rem) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header><a href="https://pagesnag.com/">PageSnag</a> / QA practice</header>
+<main>
+  <h1>Catch the checkout bug.</h1>
+  <p class="intro">A customer says express delivery looks free at checkout. Reproduce the mismatch and write a ticket another tester can verify. All order details are fictional.</p>
+  <div class="layout">
+    <section class="receipt" aria-labelledby="order">
+      <h2 id="order">Order summary</h2>
+      <p class="sub">Sample order · US dollars</p>
+      <p class="row"><span>Field notes set × 1</span><strong>$48.00</strong></p>
+      <fieldset>
+        <legend>Delivery method</legend>
+        <label><input type="radio" name="method" value="standard" checked><span>Standard</span><span>Free</span></label>
+        <label><input type="radio" name="method" value="express"><span>Express</span><span>$8.00</span></label>
+      </fieldset>
+      <p class="row"><span>Subtotal</span><span>$48.00</span></p>
+      <p class="row"><span>Delivery</span><output id="fee" aria-live="polite">$0.00</output></p>
+      <p class="row total"><strong>Order total</strong><strong>$48.00</strong></p>
+      <noscript><p>Enable JavaScript to change the delivery fee in this exercise.</p></noscript>
+    </section>
+    <section aria-labelledby="ticket">
+      <h2 id="ticket">File the ticket</h2>
+      <ol>
+        <li>Select Express. Compare the delivery fee with the order total.</li>
+        <li>Capture the selected option and both amounts in one image. Mark the value that failed to update.</li>
+        <li>Write the expected and observed totals. Give the ticket to someone who hasn’t seen the exercise and ask them to reproduce it.</li>
+      </ol>
+      <p class="links"><a class="download" href="bug-report-template.md" download>Download ticket template</a> <a href="example-ticket.md">Read an example</a></p>
+      <details><summary>Check your diagnosis</summary><p>Express changes the fee from $0.00 to $8.00. The order total still reads $48.00. With one $48.00 item and an $8.00 fee, it should read $56.00. Switching back to Standard restores agreement.</p></details>
+    </section>
+  </div>
+</main>
+<footer>Need a screenshot for the ticket? <a href="https://chromewebstore.google.com/detail/full-page-screenshot-%E2%80%93-pa/dmeahcffbaoiedmbpdhnlflcninlinmj?utm_source=bug_report_lab&amp;utm_medium=referral&amp;utm_campaign=qa_handoff">Get PageSnag for Chrome</a> to capture the page, add a numbered callout and copy the image.</footer>
+<script>
+  const deliveryFee = document.querySelector('#fee');
+  function showSelectedFee() {
+    const express = document.querySelector('input[value="express"]');
+    deliveryFee.textContent = express.checked ? '$8.00' : '$0.00';
+    // The stale total is the intentional defect the tester should report.
+  }
+  document.querySelector('fieldset').addEventListener('change', showSelectedFee);
+  window.addEventListener('pageshow', showSelectedFee);
+</script>
+</body>
+</html>
