@@ -1,0 +1,41 @@
+name: Browser bug report
+description: Give a teammate the steps and evidence to reproduce a browser bug.
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and environment
+      description: Include the browser version, operating system and test environment.
+      placeholder: Firefox 145 on Windows 11, staging, signed in as a test customer
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start with the page or screen, then list each action in order.
+      placeholder: |
+        1. Open the checkout with an item in the cart.
+        2. Select Express shipping.
+        3. Compare the delivery fee and order total.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      placeholder: The total should increase by the displayed shipping fee.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      placeholder: The fee changed to $8, but the total stayed at $48.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshot or supporting evidence
+      description: Attach a screenshot or add a detail that helps a teammate verify the result. Cover customer names, email addresses and other private information before sharing.

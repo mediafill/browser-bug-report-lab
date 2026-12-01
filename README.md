@@ -12,4 +12,10 @@ The [standalone GitHub Pages version](https://mediafill.github.io/browser-bug-re
 
 Open index.html locally to run the same exercise offline. No setup, account or dependencies are needed. The exercise sends no order data. The total intentionally remains stale when the delivery fee changes.
 
+## Use the bug report form in your GitHub project
+
+For an existing project, copy [the issue form](.github/ISSUE_TEMPLATE/browser-bug.yml) to `.github/ISSUE_TEMPLATE/browser-bug.yml` on your repository’s default branch. With Issues enabled, open **Issues → New issue → Browser bug report** in your repository. The form asks for the environment, steps, expected result and actual result, with an optional screenshot.
+
+For a new training project, choose **Use this template → Create a new repository** on [the lab’s repository page](https://github.com/mediafill/browser-bug-report-lab). Your team gets the exercise and the issue form together. File practice reports in your team’s copy.
+
 Made by the publisher of [PageSnag](https://pagesnag.com/), a Chrome extension for capturing a full webpage or a scrolling panel and marking it up locally.
