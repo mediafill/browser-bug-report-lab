@@ -18,9 +18,11 @@ The order total increases to $56.00 ($48.00 + $8.00).
 
 The Delivery row updates to $8.00. The Order total still reads $48.00.
 
-## Evidence to attach
+## Evidence
 
-Capture the selected Express option, the $8.00 delivery row and the $48.00 total together. Put one callout beside the fee and another beside the stale total.
+![Express shipping is selected. The delivery fee is $8.00, but the order total is still $48.00.](express-order.jpg)
+
+The selected option and both amounts are visible together. A second tester can check the reported behavior from this attachment before reproducing it.
 
 ## Scope
 

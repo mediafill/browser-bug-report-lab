@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Checkout bug report lab · PageSnag</title>
+  <link rel="canonical" href="https://pagesnag.com/bug-report/">
   <meta name="description" content="Practice reporting a real UI failure on a fictional checkout. Reproduce the bug, capture the evidence and download the Markdown ticket template.">
   <style>
     :root { color-scheme: light; font: 17px/1.55 system-ui, sans-serif; color: #172337; background: #f6f8fa; }
@@ -70,12 +71,12 @@
         <li>Capture the selected option and both amounts in one image. Mark the value that failed to update.</li>
         <li>Write the expected and observed totals. Give the ticket to someone who hasn’t seen the exercise and ask them to reproduce it.</li>
       </ol>
-      <p class="links"><a class="download" href="bug-report-template.md" download>Download ticket template</a> <a href="example-ticket.md">Read an example</a></p>
+      <p class="links"><a class="download" href="bug-report-template.md" download>Download ticket template</a> <a href="https://github.com/mediafill/browser-bug-report-lab/blob/main/example-ticket.md">Read an example</a></p>
       <details><summary>Check your diagnosis</summary><p>Express changes the fee from $0.00 to $8.00. The order total still reads $48.00. With one $48.00 item and an $8.00 fee, it should read $56.00. Switching back to Standard restores agreement.</p></details>
     </section>
   </div>
 </main>
-<footer>Need a screenshot for the ticket? <a href="https://chromewebstore.google.com/detail/full-page-screenshot-%E2%80%93-pa/dmeahcffbaoiedmbpdhnlflcninlinmj?utm_source=bug_report_lab&amp;utm_medium=referral&amp;utm_campaign=qa_handoff">Get PageSnag for Chrome</a> to capture the page, add a numbered callout and copy the image.</footer>
+<footer>Need a screenshot for the ticket? <a href="https://chromewebstore.google.com/detail/full-page-screenshot-%E2%80%93-pa/dmeahcffbaoiedmbpdhnlflcninlinmj?utm_source=github_qa_lab&amp;utm_medium=referral&amp;utm_campaign=qa_handoff">Get PageSnag for Chrome</a> to capture the page, add a numbered callout and copy the image.</footer>
 <script>
   const deliveryFee = document.querySelector('#fee');
   function showSelectedFee() {
